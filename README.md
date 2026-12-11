@@ -1,5 +1,3 @@
-![DeepGuard Banner](DeepGuard_Banner.png)
-
 # DeepGuard
 
 **DeepGuard** is a simple, privacy-friendly Google Chrome extension that helps you check if **images**, **videos**, or **text** on websites were made by AI or by a real person.
