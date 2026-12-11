@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepGuard v2 — Local Analytics & Privacy Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dash-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="dash-sidebar">
+      <div class="dash-brand">
+        <svg class="brand-logo" viewBox="0 0 24 24">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+        </svg>
+        <div>
+          <h2>DeepGuard <span class="v-tag">v2</span></h2>
+          <span class="subtext">Privacy Analytics</span>
+        </div>
+      </div>
+
+      <nav class="dash-nav">
+        <button class="nav-item active" data-tab="tab-overview">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          Overview & Stats
+        </button>
+        <button class="nav-item" data-tab="tab-history">
+          <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+          Scan History
+        </button>
+        <button class="nav-item" data-tab="tab-feedback">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+          User Feedback
+        </button>
+        <button class="nav-item" data-tab="tab-settings">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          Settings & Export
+        </button>
+      </nav>
+
+      <div class="sidebar-privacy-badge">
+        <span class="lock-icon">&#128274;</span>
+        <div class="badge-content">
+          <strong>Local Storage</strong>
+          <small>IndexedDB + chrome.storage</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dash-main">
+      <!-- Top Bar -->
+      <header class="dash-topbar">
+        <div class="topbar-title">
+          <h1 id="page-heading">Overview & Analytics</h1>
+          <p id="page-subheading">Aggregated insights computed directly from local on-device records.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-refresh" class="btn-tool" title="Refresh local data">&#8635; Refresh</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-pane active">
+        <!-- Metric Cards -->
+        <div class="cards-grid">
+          <div class="card metric-card">
+            <span class="card-label">Total Scans</span>
+            <div class="card-value" id="card-total-scans">0</div>
+            <span class="card-footnote">All recorded media</span>
+          </div>
+          <div class="card metric-card border-danger">
+            <span class="card-label">Likely AI</span>
+            <div class="card-value text-danger" id="card-ai-scans">0</div>
+            <span class="card-footnote" id="card-ai-pct">0% of scans</span>
+          </div>
+          <div class="card metric-card border-safe">
+            <span class="card-label">Likely Real</span>
+            <div class="card-value text-safe" id="card-real-scans">0</div>
+            <span class="card-footnote" id="card-real-pct">0% of scans</span>
+          </div>
+          <div class="card metric-card border-warning">
+            <span class="card-label">Inconclusive</span>
+            <div class="card-value text-warning" id="card-inconclusive-scans">0</div>
+            <span class="card-footnote" id="card-inconclusive-pct">0% of scans</span>
+          </div>
+          <div class="card metric-card">
+            <span class="card-label">Avg. Latency</span>
+            <div class="card-value" id="card-avg-latency">0 ms</div>
+            <span class="card-footnote">Local inference</span>
+          </div>
+          <div class="card metric-card">
+            <span class="card-label">User Agreement</span>
+            <div class="card-value text-info" id="card-agreement-rate">—</div>
+            <span class="card-footnote" id="card-feedback-count">0 feedback reports</span>
+          </div>
+        </div>
+
+        <!-- Distribution Charts -->
+        <div class="grid-2col">
+          <div class="card panel-card">
+            <h3>Media Breakdown</h3>
+            <div class="distribution-list">
+              <div class="dist-row">
+                <div class="dist-meta"><span>&#128444; Images</span><strong id="dist-img-count">0</strong></div>
+                <div class="track"><div class="fill fill-blue" id="dist-img-bar" style="width:0%"></div></div>
+              </div>
+              <div class="dist-row">
+                <div class="dist-meta"><span>&#127916; Videos</span><strong id="dist-vid-count">0</strong></div>
+                <div class="track"><div class="fill fill-purple" id="dist-vid-bar" style="width:0%"></div></div>
+              </div>
+              <div class="dist-row">
+                <div class="dist-meta"><span>&#128221; Text</span><strong id="dist-txt-count">0</strong></div>
+                <div class="track"><div class="fill fill-cyan" id="dist-txt-bar" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <h3>System Status</h3>
+            <ul class="system-list">
+              <li>
+                <span>Active Image Model</span>
+                <strong>EfficientNet-B0 (Transfer Learning)</strong>
+              </li>
+              <li>
+                <span>Inference Runtime</span>
+                <strong>TensorFlow.js (Local WebGL/CPU)</strong>
+              </li>
+              <li>
+                <span>Video Forensics</span>
+                <strong>Multi-Frame Sampling & Consistency</strong>
+              </li>
+              <li>
+                <span>Text Module</span>
+                <strong>Statistical Heuristics (Explainable)</strong>
+              </li>
+              <li>
+                <span>Storage Engine</span>
+                <strong>IndexedDB (DeepGuardDB_v2)</strong>
+              </li>
+              <li>
+                <span>Network Policy</span>
+                <strong>Strict Zero-Telemetry (Offline)</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCAN HISTORY -->
+      <section id="tab-history" class="tab-pane">
+        <div class="card">
+          <!-- Filters -->
+          <div class="filter-bar">
+            <input type="text" id="filter-search" placeholder="Search by domain or verdict..." class="filter-input">
+            <select id="filter-media" class="filter-select">
+              <option value="">All Media Types</option>
+              <option value="image">Images</option>
+              <option value="video">Videos</option>
+              <option value="text">Text</option>
+            </select>
+            <select id="filter-verdict" class="filter-select">
+              <option value="">All Verdicts</option>
+              <option value="Likely AI-generated">Likely AI-generated</option>
+              <option value="Likely real">Likely real</option>
+              <option value="Inconclusive">Inconclusive</option>
+            </select>
+          </div>
+
+          <!-- History Table -->
+          <div class="table-responsive">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Media</th>
+                  <th>Verdict</th>
+                  <th>AI Score</th>
+                  <th>Real Score</th>
+                  <th>Origin Host</th>
+                  <th>Duration</th>
+                  <th>Feedback</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr><td colspan="9" class="text-center py-4 text-muted">Loading scan history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: USER FEEDBACK -->
+      <section id="tab-feedback" class="tab-pane">
+        <div class="card">
+          <h3>User Verification & Corrections Log</h3>
+          <p class="section-desc">Locally stored feedback reports indicating user agreement or disagreement with verdicts.</p>
+
+          <div class="table-responsive">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Report Timestamp</th>
+                  <th>Related Scan ID</th>
+                  <th>User Reported Label</th>
+                  <th>Agreement Status</th>
+                </tr>
+              </thead>
+              <tbody id="feedback-tbody">
+                <tr><td colspan="4" class="text-center py-4 text-muted">No feedback records found.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & EXPORT -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="card settings-card">
+          <h3>Detector Configuration</h3>
+          <div class="settings-grid">
+            <div class="setting-item">
+              <label for="set-threshold">Confidence Decision Boundary Threshold</label>
+              <div class="slider-row">
+                <input type="range" id="set-threshold" min="55" max="95" value="70">
+                <span id="set-threshold-val" class="slider-val">70%</span>
+              </div>
+              <small>Scores above this percentage trigger "Likely AI", scores below (100 - threshold) trigger "Likely Real".</small>
+            </div>
+
+            <div class="setting-item">
+              <label for="set-video-frames">Max Video Frames Sampled</label>
+              <div class="slider-row">
+                <input type="range" id="set-video-frames" min="3" max="15" value="8">
+                <span id="set-video-frames-val" class="slider-val">8 frames</span>
+              </div>
+              <small>Number of frames to extract and analyze across video playback.</small>
+            </div>
+          </div>
+          <div class="settings-actions">
+            <button id="btn-save-settings" class="btn-primary">Save Settings</button>
+            <span id="save-status" class="status-msg"></span>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <h3>Data Portability & Export</h3>
+          <p class="section-desc">Download complete locally recorded scan metadata for external analysis in CSV or JSON format.</p>
+          <div class="export-actions">
+            <button id="btn-export-csv" class="btn-secondary">&#128196; Export as CSV</button>
+            <button id="btn-export-json" class="btn-secondary">&#128190; Export as JSON</button>
+          </div>
+        </div>
+
+        <div class="card mt-4 border-danger">
+          <h3 class="text-danger">Danger Zone: Clear Local History</h3>
+          <p class="section-desc">Permanently wipe all recorded scans and feedback from your local IndexedDB storage. This cannot be undone.</p>
+          <button id="btn-clear-history" class="btn-danger">&#128465; Clear All History</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scan Details Modal -->
+  <div id="details-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Scan Details</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-content">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear History Confirmation Modal -->
+  <div id="confirm-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 class="text-danger">Confirm Clear History</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete all local scan records and user feedback?</p>
+        <div class="modal-actions">
+          <button id="btn-cancel-clear" class="btn-secondary">Cancel</button>
+          <button id="btn-confirm-clear" class="btn-danger">Delete All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/deepguard-utils.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

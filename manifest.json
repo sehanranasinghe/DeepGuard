@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "DeepGuard v2 — AI Content Detector",
+  "version": "2.0.0",
+  "description": "Privacy-focused browser extension for on-device AI detection in images, videos, and text.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "DeepGuard v2"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "lib/tf.min.js",
+        "lib/deepguard-utils.js",
+        "lib/storage.js",
+        "lib/image-detector.js",
+        "lib/video-detector.js",
+        "lib/text-detector.js",
+        "content/overlay.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/overlay.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "models/image-model/*",
+        "icons/*",
+        "content/overlay.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+:host {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e2e8f0;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ── Floating ⓘ Trigger Badge ──────────────────────────────────────────────── */
+.dg-media-badge {
+  position: absolute;
+  z-index: 2147483640;
+  width: 28px;
+  height: 28px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 50%;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  user-select: none;
+  backdrop-filter: blur(4px);
+}
+
+.dg-media-badge:hover {
+  transform: scale(1.15);
+  background: rgba(15, 23, 42, 0.98);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.4);
+}
+
+.dg-media-badge svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* ── Floating Verdict Panel ────────────────────────────────────────────────── */
+.dg-panel {
+  position: absolute;
+  z-index: 2147483645;
+  width: 320px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  animation: dgFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes dgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.dg-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #f8fafc;
+  letter-spacing: 0.2px;
+}
+
+.dg-brand-icon {
+  width: 16px;
+  height: 16px;
+  fill: #38bdf8;
+}
+
+.dg-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+
+.dg-close-btn:hover {
+  color: #f1f5f9;
+  background: #1e293b;
+}
+
+/* ── Loading State ─────────────────────────────────────────────────────────── */
+.dg-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  gap: 10px;
+}
+
+.dg-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(56, 189, 248, 0.2);
+  border-top-color: #38bdf8;
+  border-radius: 50%;
+  animation: dgSpin 0.75s linear infinite;
+}
+
+@keyframes dgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dg-loading-text {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ── Verdict Banner ────────────────────────────────────────────────────────── */
+.dg-verdict-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dg-score-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.dg-score-circle span.label {
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-top: -2px;
+  opacity: 0.85;
+}
+
+.dg-score-circle.dg-danger {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.35));
+  border: 2px solid #ef4444;
+  color: #fca5a5;
+}
+
+.dg-score-circle.dg-safe {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.35));
+  border: 2px solid #10b981;
+  color: #6ee7b7;
+}
+
+.dg-score-circle.dg-warning {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.35));
+  border: 2px solid #f59e0b;
+  color: #fde68a;
+}
+
+.dg-verdict-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dg-verdict-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dg-verdict-title.dg-danger {
+  color: #f87171;
+}
+
+.dg-verdict-title.dg-safe {
+  color: #34d399;
+}
+
+.dg-verdict-title.dg-warning {
+  color: #fbbf24;
+}
+
+.dg-media-meta {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ── Metrics & Probability Bars ────────────────────────────────────────────── */
+.dg-bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: #1e293b;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.dg-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dg-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.dg-bar-track {
+  width: 100%;
+  height: 6px;
+  background: #334155;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dg-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.dg-bar-fill.dg-ai {
+  background: #ef4444;
+}
+
+.dg-bar-fill.dg-real {
+  background: #10b981;
+}
+
+.dg-bar-fill.dg-signal {
+  background: #38bdf8;
+}
+
+/* ── Explanation & Details ─────────────────────────────────────────────────── */
+.dg-explanation {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.5);
+  border-left: 3px solid #38bdf8;
+  padding: 7px 9px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.dg-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  padding: 4px 0;
+  border-top: 1px solid #1e293b;
+}
+
+.dg-details-grid span strong {
+  color: #e2e8f0;
+}
+
+/* ── Feedback Actions ──────────────────────────────────────────────────────── */
+.dg-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dg-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.dg-btn:active {
+  transform: scale(0.97);
+}
+
+.dg-btn-ai {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.dg-btn-ai:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.dg-btn-real {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.dg-btn-real:hover {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.dg-feedback-confirm {
+  background: #064e3b;
+  border: 1px solid #059669;
+  color: #a7f3d0;
+  font-size: 11.5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.dg-privacy-note {
+  font-size: 10px;
+  color: #64748b;
+  text-align: center;
+  margin: 0;
+}

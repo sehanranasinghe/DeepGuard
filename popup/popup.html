@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepGuard v2</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <svg class="brand-shield" viewBox="0 0 24 24">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+        </svg>
+        <div class="brand-text">
+          <h1>DeepGuard <span class="version-tag">v2</span></h1>
+          <p class="tagline">Local AI Content Inspector</p>
+        </div>
+      </div>
+      <label class="switch-toggle" title="Master toggle: Enable or disable all detections">
+        <input type="checkbox" id="master-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Model Status Chip -->
+    <section class="status-chip">
+      <div class="chip-dot" id="model-dot"></div>
+      <div class="chip-info">
+        <span class="chip-title">Model: EfficientNet-B0</span>
+        <span class="chip-sub" id="model-status-text">Ready &bull; Local WebGL Inference</span>
+      </div>
+    </section>
+
+    <!-- Detector Toggles -->
+    <section class="detectors-card">
+      <div class="section-title">Active Detectors</div>
+      <div class="toggle-row">
+        <label class="detector-label" for="toggle-img">
+          <span>&#128444; Images</span>
+          <span class="badge-tech">EfficientNet</span>
+        </label>
+        <input type="checkbox" id="toggle-img" checked>
+      </div>
+      <div class="toggle-row">
+        <label class="detector-label" for="toggle-vid">
+          <span>&#127916; Videos</span>
+          <span class="badge-tech">Frame Sample</span>
+        </label>
+        <input type="checkbox" id="toggle-vid" checked>
+      </div>
+      <div class="toggle-row">
+        <label class="detector-label" for="toggle-txt">
+          <span>&#128221; Text</span>
+          <span class="badge-tech">Linguistic</span>
+        </label>
+        <input type="checkbox" id="toggle-txt" checked>
+      </div>
+    </section>
+
+    <!-- Real-Time Stats (from IndexedDB) -->
+    <section class="stats-section">
+      <div class="section-title">Lifetime Statistics</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-val" id="stat-total">0</span>
+          <span class="stat-lbl">Total Scans</span>
+        </div>
+        <div class="stat-box box-danger">
+          <span class="stat-val" id="stat-ai">0</span>
+          <span class="stat-lbl">Likely AI</span>
+        </div>
+        <div class="stat-box box-safe">
+          <span class="stat-val" id="stat-real">0</span>
+          <span class="stat-lbl">Likely Real</span>
+        </div>
+        <div class="stat-box box-warning">
+          <span class="stat-val" id="stat-inconclusive">0</span>
+          <span class="stat-lbl">Inconclusive</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Text Scan Sandbox -->
+    <section class="quick-text-card">
+      <div class="section-title">Quick Text Analysis</div>
+      <textarea id="quick-text-input"
+        placeholder="Paste text here to evaluate sentence burstiness, vocabulary diversity, and phrasing..."></textarea>
+      <div class="quick-text-actions">
+        <button id="btn-analyze-text" class="btn-primary">Analyze Text</button>
+      </div>
+      <div id="quick-text-result" class="quick-result-card hidden"></div>
+    </section>
+
+    <!-- Recent Scans -->
+    <section class="recent-scans-card">
+      <div class="section-title">Recent Activity</div>
+      <div id="recent-scans-list" class="recent-list">
+        <div class="empty-state">No scans recorded yet. Hover over media on any page to inspect!</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <button id="btn-open-dashboard" class="btn-secondary">
+        <svg viewBox="0 0 24 24" class="btn-icon">
+          <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+        </svg>
+        Open Full Dashboard
+      </button>
+      <p class="privacy-guarantee">&#128274; 100% On-Device &bull; Zero Cloud Inference</p>
+    </footer>
+  </div>
+
+  <script src="../lib/deepguard-utils.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/text-detector.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
